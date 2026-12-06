@@ -1,5 +1,5 @@
-// L'accueil de La Cuisine : le fond choisi (Ambiance) et trois ardoises,
-// une par partie de la carte : entrées, plats, desserts.
+// L'accueil de La Cuisine : le fond choisi (Ambiance) et quatre ardoises,
+// une par partie de la carte : apéros, entrées, plats, desserts.
 (() => {
   const R = window.RESTO;
   R.mountAmbiance("accueil");

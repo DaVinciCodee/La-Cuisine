@@ -1,4 +1,4 @@
-// Données de La Cuisine : la carte (entrées, plats, desserts) et les fonds au
+// Données de La Cuisine : la carte (apéros, entrées, plats, desserts) et les fonds au
 // choix, tous dessinés (images/restaurant/dessins/).
 window.RESTO = {
   // Les ambiances : chaque page retient son fond (voir applyBackdrop)
@@ -21,6 +21,11 @@ window.RESTO = {
 
   // La carte : le moment du repas. Chaque recette appartient à une seule partie.
   courses: [
+    {
+      id: "aperos", name: "Apéros", none: "Aucun apéro",
+      // deux verres qui trinquent
+      icon: `<path d="M12 8h10l-1 10a4 4 0 0 1-8 0z"/><path d="M17 22v14M12 36h10"/><path d="M26 8h10l-1 10a4 4 0 0 1-8 0z"/><path d="M31 22v14M26 36h10"/><path d="M14 13h6M28 13h6"/>`,
+    },
     {
       id: "entrees", name: "Entrées", none: "Aucune entrée",
       icon: `<path d="M8 27h32a16 16 0 0 1-32 0z"/><path d="M15 21c2-3 5-3 7 0M25 18c2-3 6-3 8 1"/><path d="M14 43h20"/>`,

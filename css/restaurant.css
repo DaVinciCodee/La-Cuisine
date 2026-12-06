@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════
    La Cuisine : reprend l'habillage de la Bibliothèque (lecture.css), en plus
-   chaud — panneaux lie-de-vin, la carte écrite sur trois ardoises.
+   chaud — panneaux lie-de-vin, la carte écrite sur quatre ardoises.
    ══════════════════════════════════════════════════════════════════════ */
 body.resto {
   --panel: rgba(30, 11, 8, .86);
@@ -27,11 +27,11 @@ body.resto .photo-bg, body.resto .reading-veil { transform: translateZ(0); will-
   color: var(--gold-soft);
 }
 
-/* ── La carte : trois ardoises de schiste, suspendues côte à côte ── */
+/* ── La carte : quatre ardoises de schiste, suspendues côte à côte ── */
 .resto-boards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
   padding: 1.9rem 0.3rem 0.8rem;
 }
 .board {
@@ -98,14 +98,14 @@ a.board:focus-visible::before { filter: brightness(1.28); }
 a.board:focus-visible { outline: none; }
 a.board:hover .cat-icon, a.board:focus-visible .cat-icon,
 a.board:hover .board-name, a.board:focus-visible .board-name { color: var(--gold-soft); }
-/* À l'accueil, trois grandes ardoises */
+/* À l'accueil, quatre grandes ardoises */
 .resto-boards .board { min-height: 13rem; justify-content: center; gap: 0.8rem; }
 /* Une texture plus grande que l'ardoise : pas de raccord visible */
 .resto-boards .board::before { background-size: auto, auto, auto, 64rem; }
 .resto-boards .board .cat-icon { width: 3.2rem; height: 3.2rem; }
-.resto-boards .board-name { font-size: 2rem; }
+.resto-boards .board-name { font-size: 1.8rem; }
 @media (max-width: 560px) {
-  .resto-boards { gap: 0.6rem; }
+  .resto-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 0.6rem; }
   .resto-boards .board { min-height: 9rem; }
   .resto-boards .board-name { font-size: 1.3rem; }
 }

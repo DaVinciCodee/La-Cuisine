@@ -1,4 +1,4 @@
-// Page d'une partie de la carte (entrées, plats, desserts) : le menu en pages,
+// Page d'une partie de la carte (apéros, entrées, plats, desserts) : le menu en pages,
 // la recette ouverte, et la fiche pour en ajouter ou en modifier une.
 (() => {
   const { courses, mountAmbiance } = window.RESTO;

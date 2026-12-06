@@ -48,7 +48,7 @@ async function readBody(req) {
 }
 
 // ── Les recettes (recipes.json) ─────────────────────────────
-const RECIPE_COURSES = ["entrees", "plats", "desserts"];
+const RECIPE_COURSES = ["aperos", "entrees", "plats", "desserts"];
 
 async function readRecipes() {
   try {
