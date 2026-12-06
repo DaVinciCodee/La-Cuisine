@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a0b07" />
+    <title>Le Grand Restaurant</title>
+    <link rel="icon" href="images/demeure.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/lecture.css" />
+    <link rel="stylesheet" href="css/restaurant.css" />
+  </head>
+  <!-- Une page par partie de la carte : carte.html?type=entrees | plats | desserts -->
+  <body class="reading resto is-rayon">
+    <div class="photo-bg" aria-hidden="true"></div>
+    <div class="reading-veil" aria-hidden="true"></div>
+
+    <main class="reading-main">
+      <nav class="rayon-nav" id="carte-nav" aria-label="La carte">
+        <a class="room-back" id="carte-back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+          <span id="carte-back-label">La Cuisine</span>
+        </a>
+        <button type="button" class="room-back ambiance-btn" id="ambiance-btn" aria-expanded="false" aria-controls="ambiance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>
+          Ambiance
+        </button>
+      </nav>
+      <!-- Choix du fond de cette page -->
+      <div class="ambiance" id="ambiance" hidden></div>
+
+      <header class="reading-head">
+        <span class="reading-kicker" id="carte-kicker"></span>
+        <h1 class="reading-title" id="carte-title"></h1>
+      </header>
+
+      <div class="rayon-bar">
+        <button type="button" class="book-add" id="recipe-add-btn">+ Ajouter une recette</button>
+      </div>
+      <p class="rayon-error" id="carte-error" hidden></p>
+
+      <!-- Fiche d'ajout / de modification d'une recette -->
+      <form class="recipe-form" id="recipe-form" hidden>
+        <h2 class="shelf-title" id="rf-heading">Nouvelle recette</h2>
+        <div class="rf-row">
+          <label class="bf-field rf-title">Nom de la recette
+            <input name="title" required autocomplete="off" placeholder="Blanquette de veau" />
+          </label>
+          <label class="bf-field">Sur la carte
+            <select name="course" id="rf-course"></select>
+          </label>
+        </div>
+        <div class="rf-row rf-texts">
+          <label class="bf-field">Ingrédients <em>(un par ligne)</em>
+            <textarea name="ingredients" rows="8" placeholder="800 g de veau&#10;2 carottes&#10;1 oignon"></textarea>
+          </label>
+          <label class="bf-field">Préparation <em>(une étape par ligne)</em>
+            <textarea name="steps" rows="8" placeholder="Couper la viande en morceaux.&#10;Faire revenir…"></textarea>
+          </label>
+        </div>
+        <details class="rf-more" id="rf-more">
+          <summary>Plus de détails</summary>
+          <div class="rf-row rf-details">
+            <label class="bf-field">Temps <em>(minutes)</em>
+              <input name="time" type="number" min="1" inputmode="numeric" />
+            </label>
+            <label class="bf-field">Personnes
+              <input name="servings" type="number" min="1" inputmode="numeric" />
+            </label>
+          </div>
+          <div class="rf-row rf-texts">
+            <div class="bf-field">
+              <label for="rf-photo">Photo</label>
+              <div class="rf-photo-tools">
+                <img id="rf-photo-preview" alt="" hidden />
+                <button type="button" class="bf-cancel" id="rf-photo-pick">Choisir sur mon ordinateur</button>
+                <button type="button" class="bf-cancel" id="rf-photo-clear" hidden>Retirer</button>
+                <input type="file" id="rf-photo-file" accept="image/*" hidden />
+              </div>
+              <input id="rf-photo" name="photo" inputmode="url" autocomplete="off" placeholder="ou l'adresse d'une image : https://…" />
+              <p class="rf-photo-note" id="rf-photo-note" role="status" hidden></p>
+            </div>
+            <label class="bf-field">Lien vers la recette
+              <input name="link" type="url" autocomplete="off" placeholder="https://…" />
+            </label>
+          </div>
+        </details>
+        <div class="bf-actions">
+          <button type="button" class="bf-cancel" id="rf-cancel">Annuler</button>
+          <button type="submit" class="bf-submit">Enregistrer</button>
+        </div>
+      </form>
+
+      <!-- Le voile derrière la recette ouverte ou la fiche : un clic la referme -->
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+      <!-- La recette ouverte -->
+      <article class="recipe-sheet" id="recipe-sheet" hidden></article>
+
+      <div class="rayon-shelves">
+        <section class="reading-shelf">
+          <h2 class="shelf-title">Mes recettes<span class="shelf-count" id="carte-count">0</span></h2>
+          <div id="carte-list"></div>
+        </section>
+      </div>
+
+      <p class="photo-credit" id="photo-credit"></p>
+    </main>
+
+    <script src="js/restaurant-data.js"></script>
+    <script src="js/recipes.js"></script>
+    <script src="js/recipe-photos.js"></script>
+    <script src="js/carte.js"></script>
+    <script src="js/offline.js"></script>
+  </body>
+</html>

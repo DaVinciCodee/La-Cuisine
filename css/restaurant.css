@@ -1,0 +1,395 @@
+/* ══════════════════════════════════════════════════════════════════════
+   La Cuisine : reprend l'habillage de la Bibliothèque (lecture.css), en plus
+   chaud — panneaux lie-de-vin, la carte écrite sur trois ardoises.
+   ══════════════════════════════════════════════════════════════════════ */
+body.resto {
+  --panel: rgba(30, 11, 8, .86);
+  background: #1a0b07;
+}
+body.resto .photo-bg { background-color: #1a0b07; }
+/* Défilement sans latence : pas de filtre sur la photo plein écran (recalculé
+   à chaque image), et le fond et le voile posés sur leur propre calque */
+body.resto .photo-bg { filter: none; }
+body.resto .photo-bg, body.resto .reading-veil { transform: translateZ(0); will-change: transform; }
+
+/* Le décor respire, la carte est posée en bas */
+.resto-menu { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+.resto-menu:first-of-type { margin-top: auto; }
+.resto-label {
+  align-self: center;
+  padding: 0.2rem 0.9rem;
+  border-radius: 0.2rem;
+  background: rgba(14, 6, 4, .7);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+/* ── La carte : trois ardoises de schiste, suspendues côte à côte ── */
+.resto-boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  padding: 1.9rem 0.3rem 0.8rem;
+}
+.board {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 10rem;
+  padding: 2rem 0.75rem 1.1rem;
+  border: none;
+  background: none;
+  filter: drop-shadow(0 0.5rem 0.55rem rgba(0, 0, 0, .55));
+  color: #f1eee6;
+  text-align: center;
+  text-decoration: none;
+}
+/* La pierre : texture de schiste, bords taillés à la main, deux trous pour le cordon */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at calc(50% - 1.2rem) 0.75rem, #0b0d0f 0.2rem, rgba(200, 210, 220, .35) 0.22rem, transparent 0.3rem),
+    radial-gradient(circle at calc(50% + 1.2rem) 0.75rem, #0b0d0f 0.2rem, rgba(200, 210, 220, .35) 0.22rem, transparent 0.3rem),
+    linear-gradient(135deg, rgba(255, 255, 255, .1), transparent 30%, rgba(0, 0, 0, .22)),
+    url("../images/restaurant/ardoise.svg") 0 0 / 34rem;
+  clip-path: polygon(1.5% 2%, 22% 0.5%, 47% 1.6%, 73% 0, 98% 1.4%, 100% 19%, 98.6% 43%, 100% 71%, 98.4% 98%, 76% 100%, 51% 98.6%, 24% 100%, 2% 98.4%, 0 76%, 1.4% 48%, 0 22%);
+}
+.board:nth-child(3n + 2)::before {
+  background-position: 0 0, 0 0, 0 0, -9rem -14rem;
+  clip-path: polygon(0.5% 1%, 30% 1.8%, 58% 0.3%, 84% 1.7%, 99.5% 0.4%, 98.5% 28%, 100% 55%, 98.8% 82%, 99.6% 99%, 68% 98.4%, 40% 100%, 13% 98.6%, 0.6% 99.6%, 1.6% 66%, 0 37%, 1.2% 15%);
+}
+.board:nth-child(3n)::before {
+  background-position: 0 0, 0 0, 0 0, -20rem -5rem;
+  clip-path: polygon(2% 0.4%, 18% 1.7%, 41% 0, 66% 1.5%, 97.6% 0.6%, 100% 14%, 98.4% 36%, 99.8% 63%, 98% 86%, 99% 99.4%, 62% 98.6%, 33% 100%, 1% 99%, 1.5% 80%, 0 54%, 1.4% 30%);
+}
+/* Le cordon, accroché à un clou de laiton */
+.board::after {
+  content: "";
+  position: absolute;
+  top: -1.45rem;
+  left: 50%;
+  width: 2.9rem;
+  height: 2.25rem;
+  margin-left: -1.45rem;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 45'%3E%3Cpath d='M5 43L29 7L53 43' fill='none' stroke='%23b08a57' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='29' cy='6' r='4.6' fill='%23e3b766' stroke='%23553a15' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.board .cat-icon { flex: none; width: 2.2rem; height: 2.2rem; margin: 0; color: rgba(241, 238, 230, .85); }
+.board-text { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+/* Écrit à la craie : à peine flou, comme une ligne tracée sur la pierre */
+.board-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 0 0.35rem rgba(255, 255, 255, .28);
+}
+a.board:hover::before,
+a.board:focus-visible::before { filter: brightness(1.28); }
+a.board:focus-visible { outline: none; }
+a.board:hover .cat-icon, a.board:focus-visible .cat-icon,
+a.board:hover .board-name, a.board:focus-visible .board-name { color: var(--gold-soft); }
+/* À l'accueil, trois grandes ardoises */
+.resto-boards .board { min-height: 13rem; justify-content: center; gap: 0.8rem; }
+/* Une texture plus grande que l'ardoise : pas de raccord visible */
+.resto-boards .board::before { background-size: auto, auto, auto, 64rem; }
+.resto-boards .board .cat-icon { width: 3.2rem; height: 3.2rem; }
+.resto-boards .board-name { font-size: 2rem; }
+@media (max-width: 560px) {
+  .resto-boards { gap: 0.6rem; }
+  .resto-boards .board { min-height: 9rem; }
+  .resto-boards .board-name { font-size: 1.3rem; }
+}
+
+/* ── Fiche d'ajout d'une recette ───────────────────────────────────── */
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 1.1rem 1.4rem 1.25rem;
+  border-radius: 0.3rem;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 1rem 2.5rem rgba(0, 0, 0, .5);
+  scroll-margin-top: 1rem;
+}
+.recipe-form[hidden] { display: none; }
+.recipe-form .shelf-title { margin-bottom: 0; }
+.rf-row { display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem 1rem; }
+.rf-details { grid-template-columns: 1fr 1fr; }
+.rf-texts, .rf-row:has(input[type="url"]) { grid-template-columns: 1fr 1fr; }
+.bf-field textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(227, 183, 102, .35);
+  border-radius: 0.2rem;
+  background: rgba(8, 5, 2, .7);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+.bf-field textarea:focus { border-color: var(--gold); }
+/* Ce qui est facultatif reste replié sous « Plus de détails » */
+.rf-more > summary {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.25rem 0;
+  color: var(--gold-soft);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.rf-more > summary:hover { color: var(--gold); }
+.rf-more[open] { display: flex; flex-direction: column; gap: 0.85rem; }
+.rf-photo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.rf-photo-tools img { width: 4.5rem; aspect-ratio: 4 / 3; border-radius: 0.2rem; object-fit: cover; }
+.rf-photo-tools img[hidden] { display: none; }
+.rf-photo-tools .bf-cancel { padding: 0.4rem 0.75rem; }
+.rf-photo-tools .bf-cancel:hover { color: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
+.rf-photo-note { margin: 0; color: var(--gold-soft); }
+.rf-photo-note[hidden] { display: none; }
+/* ── La recette ouverte ────────────────────────────────────────────── */
+.recipe-sheet {
+  width: 100%;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 0.3rem;
+  background: rgba(30, 12, 8, .95);
+  box-shadow: inset 0 0 0 2px var(--gold), 0 0 2.5rem rgba(255, 190, 100, .12), 0 1rem 2.5rem rgba(0, 0, 0, .55);
+  scroll-margin-top: 1rem;
+}
+.recipe-sheet[hidden] { display: none; }
+.rs-head { display: flex; align-items: flex-start; gap: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(227, 183, 102, .25); }
+.rs-photo { flex: none; width: 11rem; aspect-ratio: 4 / 3; border-radius: 0.3rem; object-fit: cover; }
+.rs-intro { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.rs-title { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--gold-soft); }
+.rs-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.rs-tags span { padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(227, 183, 102, .15); font-size: 0.74rem; color: var(--gold-soft); }
+.rs-facts { font-size: 0.88rem; color: var(--muted); }
+.rs-link { align-self: flex-start; font-size: 0.85rem; color: var(--gold); }
+.rs-tools { display: flex; gap: 0.4rem; }
+.rs-tools .bf-cancel { padding: 0.4rem 0.75rem; }
+.rs-tools .bf-cancel:hover { color: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
+.rs-del.is-confirm, .rs-del:hover { color: #ffb4a8; }
+.rs-del.is-confirm { background: rgba(120, 30, 20, .5); }
+.rs-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 2rem; padding-top: 1rem; }
+.rs-label { margin-bottom: 0.6rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+.rs-ingredients { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.rs-ingredients li { padding-left: 1rem; position: relative; line-height: 1.4; }
+.rs-ingredients li::before { content: "·"; position: absolute; left: 0.2rem; color: var(--gold); font-weight: 600; }
+.rs-steps { display: flex; flex-direction: column; gap: 0.7rem; padding-left: 1.4rem; line-height: 1.5; }
+.rs-steps li::marker { font-family: var(--font-display); font-weight: 600; color: var(--gold); }
+.rs-none { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .rf-row, .rf-texts, .rf-row:has(input[type="url"]) { grid-template-columns: 1fr 1fr; }
+  .rf-title { grid-column: 1 / -1; }
+  .rf-details { grid-template-columns: 1fr 1fr; }
+  .rs-head { flex-wrap: wrap; }
+  .rs-body { grid-template-columns: 1fr; }
+}
+
+/* Libellé et précision « (minutes) » sur une même ligne, le champ dessous */
+.recipe-form label.bf-field { display: block; }
+.recipe-form label.bf-field > input,
+.recipe-form label.bf-field > select,
+.recipe-form label.bf-field > textarea { display: block; margin-top: 0.3rem; }
+.rs-credit { font-size: 0.7rem; color: var(--muted); }
+.rs-credit a { color: inherit; }
+
+
+/* ── La carte d'une ardoise : un vrai menu de restaurant ───────────── */
+.reading-shelf.is-menu { padding: 0; background: none; box-shadow: none; }
+.reading-shelf.is-menu > .shelf-title { display: none; }
+
+.menu-book { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.menu-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 32rem);
+  justify-content: center;
+  width: 100%;
+}
+.menu-spread.is-double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Le papier : crème, filet doré, pli au milieu quand la carte est ouverte */
+.menu-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 36rem;
+  padding: 2rem 2rem 1.4rem;
+  background: radial-gradient(130% 100% at 50% 20%, #f8eedb, #e9d7b4);
+  box-shadow: inset 0 0 0 0.6rem #f3e6cc, inset 0 0 0 calc(0.6rem + 1px) rgba(140, 90, 30, .55), inset 0 0 0 calc(0.6rem + 4px) #f3e6cc, inset 0 0 0 calc(0.6rem + 5px) rgba(140, 90, 30, .3);
+  color: #3b1f12;
+}
+.menu-spread.is-double .menu-page:first-child {
+  border-radius: 0.3rem 0 0 0.3rem;
+  background:
+    linear-gradient(to left, rgba(90, 50, 20, .22), transparent 2.2rem),
+    radial-gradient(130% 100% at 50% 20%, #f8eedb, #e9d7b4);
+}
+.menu-spread.is-double .menu-page:last-child {
+  border-radius: 0 0.3rem 0.3rem 0;
+  background:
+    linear-gradient(to right, rgba(90, 50, 20, .22), transparent 2.2rem),
+    radial-gradient(130% 100% at 50% 20%, #f8eedb, #e9d7b4);
+}
+.menu-spread:not(.is-double) .menu-page { border-radius: 0.3rem; }
+.menu-page.is-blank { align-items: center; justify-content: center; }
+.menu-page.is-blank .menu-orn { font-size: 2.5rem; opacity: .35; }
+
+.menu-head { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; text-align: center; }
+.menu-kicker { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: #8a5a2e; }
+.menu-title { font-family: var(--font-display); font-size: 2.4rem; font-style: italic; font-weight: 600; line-height: 1.05; color: #5a2416; }
+.menu-orn { font-size: 1.2rem; color: #a8742f; }
+
+/* « Entrées », « Plats »… entre deux filets */
+.menu-course {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.3rem 0 0.1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a5a2e;
+}
+.menu-course::before, .menu-course::after { content: ""; flex: 1; height: 1px; background: rgba(140, 90, 30, .4); }
+
+/* Les plats remplissent la page, en quinconce : photo à gauche, puis à droite… */
+.menu-dishes { flex: 1; display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; }
+.menu-course { flex: none; }
+.menu-dish {
+  flex: 0 1 calc((100% - 1.4rem) / 3); /* un tiers de page, même seul sur la dernière */
+  display: flex;
+  align-items: stretch;
+  gap: 1.1rem;
+  width: 100%;
+  min-height: 7.5rem;
+  padding: 0.45rem;
+  border: none;
+  border-radius: 0.3rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-dish:nth-of-type(even) { flex-direction: row-reverse; text-align: right; }
+.menu-dish:hover, .menu-dish:focus-visible, .menu-dish.is-open { outline: none; background: rgba(140, 90, 30, .1); }
+.menu-dish-photo {
+  position: relative;
+  flex: 0 0 48%;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: #dcc59b;
+  box-shadow: 0 0 0 1px rgba(140, 90, 30, .45), 0 0.3rem 0.7rem rgba(60, 30, 10, .3);
+}
+.menu-dish-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.menu-dish-orn { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; color: rgba(140, 90, 30, .45); }
+.menu-dish-text { display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; min-width: 0; flex: 1; }
+.menu-dish:nth-of-type(even) .menu-dish-text { align-items: flex-end; }
+.menu-dish-name { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.1; color: #4a1c10; overflow-wrap: anywhere; }
+.menu-dish-rule { width: 2.2rem; height: 1px; background: rgba(140, 90, 30, .55); }
+.menu-dish-meta { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; color: #8a5a2e; }
+
+.menu-folio { margin-top: auto; padding-top: 0.6rem; font-family: var(--font-display); font-size: 0.95rem; font-style: italic; color: #8a5a2e; text-align: center; }
+
+.menu-pos { padding: 0.3rem 0.7rem; border-radius: 0.2rem; background: rgba(10, 6, 3, .6); font-size: 0.8rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .menu-page { min-height: 0; padding: 1.5rem 1.2rem 1.1rem; }
+  .menu-dish { min-height: 6rem; }
+  .menu-dish-photo { flex-basis: 42%; }
+  .menu-dish-name { font-size: 1.2rem; }
+}
+.reading-shelf.is-menu .shelf-empty { background: var(--panel); }
+
+/* ── Tourner les pages : un bouton rond de chaque côté ─────────────── */
+.menu-spread { box-shadow: 0 1rem 2rem rgba(0, 0, 0, .5); border-radius: 0.3rem; }
+.menu-spread:not(.is-double) { max-width: 32rem; margin: 0 auto; }
+.menu-stage { position: relative; width: 100%; }
+.menu-side {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  padding: 0 0 0.2rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(30, 11, 8, .92);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 0.4rem 1rem rgba(0, 0, 0, .5);
+  color: var(--gold-soft);
+  font: 600 2rem/1 var(--font-display);
+  cursor: pointer;
+}
+.menu-side.is-prev { left: -1.5rem; }
+.menu-side.is-next { right: -1.5rem; }
+.menu-side:hover:not(:disabled) { background: var(--gold); color: #20150a; }
+.menu-side:disabled { opacity: 0; pointer-events: none; }
+.menu-stage:has(.menu-spread:not(.is-double)) .menu-side.is-next { right: max(-1.5rem, calc(50% - 17.5rem)); }
+.menu-stage:has(.menu-spread:not(.is-double)) .menu-side.is-prev { left: max(-1.5rem, calc(50% - 17.5rem)); }
+
+@media (max-width: 560px) {
+  .menu-side { width: 2.4rem; height: 2.4rem; margin-top: -1.2rem; font-size: 1.6rem; }
+  .menu-side.is-prev { left: -0.7rem !important; }
+  .menu-side.is-next { right: -0.7rem !important; }
+}
+
+
+/* ── Page de la carte : tout tient dans la hauteur de l'écran ──────── */
+/* La carte prend la place qui reste sous le titre ; les plats se partagent
+   la hauteur de chaque page. (Sur un écran très bas, la page défile.) */
+@media (min-height: 520px) {
+  body.is-rayon .reading-main { height: 100vh; height: 100dvh; min-height: 0; gap: 0.9rem; padding-bottom: 0.8rem; }
+  body.is-rayon .rayon-shelves { flex: 1; min-height: 0; }
+  body.is-rayon .reading-shelf.is-menu,
+  body.is-rayon #carte-list { height: 100%; min-height: 0; }
+  .menu-book { height: 100%; min-height: 0; }
+  .menu-stage { flex: 1; min-height: 0; }
+  .menu-spread { height: 100%; }
+  .menu-page { min-height: 0; padding: 1.4rem 1.8rem 0.9rem; gap: 0.6rem; }
+  .menu-title { font-size: 2rem; }
+  .menu-dish { min-height: 0; }
+  .menu-folio { padding-top: 0.2rem; }
+}
+
+/* ── La recette ouverte et la fiche d'ajout : une fenêtre par-dessus la carte ── */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 19; background: rgba(8, 4, 2, .72); }
+.sheet-backdrop[hidden] { display: none; }
+.recipe-sheet, .recipe-form {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  width: min(60rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translate(-50%, -50%);
+  background: #1e0b08;
+}
+.recipe-form { z-index: 21; } /* au-dessus de la recette quand on la modifie */
+
+/* ── En ligne : lecture seule (on ajoute et modifie les recettes en local) ── */
+.is-readonly #recipe-add-btn,
+.is-readonly .rs-tools [data-act="edit"],
+.is-readonly .rs-tools [data-act="delete"] { display: none; }
